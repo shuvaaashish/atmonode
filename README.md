@@ -255,4 +255,9 @@ docker compose up --build -d
 cd backend
 docker compose exec django-web python manage.py createsuperuser
 ```
+## Collaborators
+-Shuva Aashish Gyawali
+-Pranil Neupane
+-Pawan Neupane
+
 
