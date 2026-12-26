@@ -64,7 +64,9 @@ The project includes device-side firmware in C++ at `firmware/hardware.ino`.
   - 16x2 I2C LCD (`LiquidCrystal_I2C`)
 - Connectivity:
   - Wi-Fi client with HTTPS POST to `/api/readings/`
+  - Device auth header: `X-Device-Token: <DEVICE_INGEST_TOKEN>`
   - Payload fields: `device_uid`, `temperature`, `humidity`, `pollution`
+  - `device_uid` is derived from the ESP32 eFuse MAC (12 uppercase hex chars) and must match a node registered in the dashboard
 - Sampling/Push interval: every 10 seconds
 
 ### Device → Backend Data Flow
@@ -77,11 +79,11 @@ The project includes device-side firmware in C++ at `firmware/hardware.ino`.
 
 ### Firmware Configuration Notes
 
-The current sketch contains hardcoded values for:
+The current sketch contains hardcoded placeholder values for:
 
 - Wi-Fi SSID/password
 - API URL
-- auth token
+- Device ingest token (`deviceIngestToken`, must match backend `DEVICE_INGEST_TOKEN`)
 
 For production, move these to secure provisioning/secrets storage and avoid committing real credentials in source control.
 
@@ -90,7 +92,7 @@ For production, move these to secure provisioning/secrets storage and avoid comm
 1. Install board support for ESP32.
 2. Install required libraries:
    - `DHT sensor library`
-   - `ArduinoJson`
+   - `ArduinoJson` (v7+)
    - `LiquidCrystal_I2C`
 3. Open `firmware/hardware.ino` in Arduino IDE.
 4. Select ESP32 board and COM port.

@@ -1,3 +1,5 @@
+import secrets
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db.models import Q
@@ -123,7 +125,9 @@ class ReadingListCreateView(generics.ListCreateAPIView):
         if not configured_token:
             return False
         provided_token = self._get_device_token()
-        return provided_token == configured_token
+        if not provided_token:
+            return False
+        return secrets.compare_digest(str(provided_token), str(configured_token))
 
     def get_queryset(self):
         user = self.request.user
